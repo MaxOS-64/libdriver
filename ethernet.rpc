@@ -6,6 +6,7 @@ namespace LibDriver::generic;
 
 service class Ethernet driver_{id} {
     rpc send;
+    rpc get_mac_address;
 
     event on_data_received(bytes data);
 }
