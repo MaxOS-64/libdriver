@@ -13,5 +13,7 @@ service drivermanager {
 
     rpc int register_device(LibDriver::HardwareCommunication::hardware_mapping_t hmap,LibDriver::device_identification_t did)
 
+    rpc int get_device_count();
+
     event on_driver_ready(string id);
 }
