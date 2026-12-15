@@ -45,7 +45,7 @@ void Disk::read(uint32_t sector, buffer_t* data_buffer, size_t amount) {
 
     // Read the sector, then place it at the buffer's current offset
     uint8_t sector_data[512] = {};
-    read(sector, sector_data, length);
+    read_sector(sector, {sector_data, sizeof(sector_data)});
     data_buffer->copy_from(sector_data, length);
 
 }
@@ -88,7 +88,7 @@ void Disk::write(uint32_t sector, buffer_t* data, size_t amount) {
     // Take the data from the buffer's current offset
     uint8_t sector_data[512] = {};
     data->copy_to(sector_data, length);
-    write(sector, sector_data, length);
+    write_sector(sector, {sector_data, sizeof(sector_data)});
 
 }
 

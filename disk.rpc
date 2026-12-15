@@ -5,7 +5,7 @@ class <generic/disk.h>
 namespace LibDriver::generic;
 
 service class Disk driver_{id} {
-    rpc read_sector;
+    rpc void read_sector(uint32 sector, inout bytes data);
     rpc write_sector;
     rpc flush;
 }
